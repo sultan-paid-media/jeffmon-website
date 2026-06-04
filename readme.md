@@ -1,5 +1,5 @@
 git add .
-git commit -m "maintainence activated"
+git commit -m "main_index activated"
 git push origin main
 
 Abhi:
