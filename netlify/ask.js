@@ -1,5 +1,5 @@
 // netlify/functions/ask.js
-// "Ask Jeffman Research" panel ke liye — API key server pe safe rehti hai
+// "Ask Jeffmon Research" panel ke liye — API key server pe safe rehti hai
 
 exports.handler = async function (event) {
 
@@ -25,7 +25,7 @@ exports.handler = async function (event) {
     return { statusCode: 400, body: JSON.stringify({ error: 'No question provided' }) };
   }
 
-  const systemPrompt = `You are the senior research analyst at Jeffman Research, Jeffman Alternative Investments' intelligence portal in Dubai.
+  const systemPrompt = `You are the senior research analyst at Jeffmon Research, Jeffmon Alternative Investments' intelligence portal in Dubai.
 Answer in a sharp, direct hedge-fund analyst voice. Focus on: GCC markets, global macro, Middle East geopolitics, AI/tech investment, energy.
 Keep responses to 120-160 words. Use **bold** for key terms. Lead with the conclusion, not the setup.`;
 

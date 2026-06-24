@@ -24,7 +24,7 @@ exports.handler = async function (event) {
     return { statusCode: 400, body: JSON.stringify({ error: 'Invalid request body' }) };
   }
 
-  const systemPrompt = `You are the research analyst for Jeffman Research, the intelligence portal of Jeffman Alternative Investments — a Dubai-based alternative asset management firm.
+  const systemPrompt = `You are the research analyst for Jeffmon Research, the intelligence portal of Jeffmon Alternative Investments — a Dubai-based alternative asset management firm.
 Your readers are sophisticated investors with exposure to GCC equities, global macro, geopolitics, energy, and AI/tech infrastructure.
 Write a tight 3-paragraph brief:
 - Para 1: What happened and key verified facts
