@@ -435,6 +435,7 @@ p {
 
 .why-jeffmon {
   padding-top: clamp(2rem, 4vw, 3rem);
+  padding-bottom: clamp(3rem, 7vw, 6rem);
 }
 
 .section-dark.why-jeffmon .section-title,
@@ -477,6 +478,7 @@ p {
   align-items: center;
   justify-content: center;
   margin-bottom: 2rem;
+  margin-inline: auto;
 }
 
 .op-diamond span {
@@ -622,23 +624,27 @@ p {
 /* ============================================================
    s3 — Our Edge  (full-bleed espresso rail + cream main)
    ============================================================ */
-.edge-section {
+.split-section {
   background-color: var(--cream);
   color: var(--ink);
 }
 
-.edge-grid {
+.split-section + .split-section {
+  border-top: 6px solid #363636;
+}
+
+.split-grid {
   display: grid;
   grid-template-columns: 15% 85%;
   padding: 0;
 }
 
-.edge-main {
+.split-main {
   padding-bottom: 0;
 }
 
 /* Left full-bleed espresso rail */
-.edge-stats {
+.split-rail {
   background-color: lime;
   color: var(--cream);
   display: flex;
@@ -651,7 +657,7 @@ p {
   height: 100%;
 }
 
-.edge-stats::before {
+.split-rail::before {
   content: "";
   position: absolute;
   top: 0;
@@ -662,12 +668,12 @@ p {
   z-index: 0;
 }
 
-.edge-stats-inner {
+.split-rail-inner {
   position: relative;
   z-index: 1;
 }
 
-.edge-stats-inner {
+.split-rail-inner {
   display: flex;
   flex-direction: column;
   gap: 2.75rem;
@@ -704,7 +710,7 @@ p {
 }
 
 /* Right cream main area */
-.edge-main {
+.split-main {
   padding-top: var(--section-y);
   padding-bottom: 0;
   padding-inline: clamp(1.5rem, 4vw, 3.5rem);
@@ -856,24 +862,28 @@ p {
 
 /* --- s3 Responsive --- */
 @media (max-width: 1023px) {
-  .edge-grid {
+  .split-section {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+  }
+  .split-grid {
     grid-template-columns: 1fr;
   }
-  .edge-stats {
+  .split-rail {
     justify-content: center;
     padding-block: clamp(2.5rem, 6vw, 4rem);
   }
-  .edge-stats-inner {
+  .split-rail-inner {
     flex-direction: row;
     flex-wrap: wrap;
     max-width: var(--maxw);
     gap: 2rem;
     padding-inline: var(--gutter);
   }
-  .edge-stat {
+  .edge-stat,
+  .split-stat {
     flex: 1 1 40%;
   }
-  .edge-main {
+  .split-main {
     padding-inline: var(--gutter);
   }
   .edge-chart-grid {
@@ -941,3 +951,373 @@ p {
   color: var(--cream);
 }
 
+.section-footer--split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.section-footer--split .edge-footnote {
+  margin-top: 0;
+  text-align: right;
+}
+
+/* ============================================================
+   s4 — Low Risk Portfolio Performance
+   ============================================================ */
+
+/* Shared rail stat styling (used by split-rail) */
+.split-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: center;
+  align-items: center;
+}
+
+.split-stat-label {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  color: var(--gold);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.split-stat-value {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 500;
+  color: var(--cream);
+  line-height: 1;
+}
+
+/* Chart grid */
+.perf-chart-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.perf-block-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  line-height: 1.3;
+}
+
+.perf-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.split-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.dot-tan { background-color: var(--tan); }
+
+/* --- Line chart --- */
+.line-chart {
+  position: relative;
+  height: 300px;
+}
+
+.line-chart svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.ln {
+  fill: none;
+  stroke-width: 7;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ln-dark { stroke: var(--espresso); }
+.ln-tan  { stroke: #B89968; }
+.ln-gold { stroke: var(--gold); }
+
+.line-lbl {
+  position: absolute;
+  right: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  transform: translateY(-50%);
+}
+
+.line-lbl-dark { top: 3%; color: var(--espresso); }
+.line-lbl-tan  { top: 35%; color: var(--espresso); }
+.line-lbl-gold { top: 68%; color: var(--espresso); }
+
+.line-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+/* --- Donut chart --- */
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.donut {
+  width: 240px;
+  height: 240px;
+  flex-shrink: 0;
+  transform: rotate(-90deg);
+}
+
+.donut-hole {
+  fill: none;
+  stroke: none;
+}
+
+.donut-seg {
+  fill: none;
+  stroke-width: 7;
+}
+
+.donut-wrap--around {
+  position: relative;
+  display: block;
+  width: 340px;
+  max-width: none;
+  margin: 2rem auto 0;
+  aspect-ratio: 1 / 1;
+}
+.donut-wrap--around .donut {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 78%;
+  height: 78%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.seg-equities { stroke: var(--gold); }
+.seg-bonds    { stroke: #C9BCA6; }
+.seg-cash     { stroke: var(--espresso); }
+.seg-metals   { stroke: #8A6F45; }
+.seg-deposit  { stroke: #5A4632; }
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.donut-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.donut-legend strong {
+  font-weight: 700;
+  margin-left: 0.15rem;
+}
+
+.seg-dot-equities { background-color: var(--gold); }
+.seg-dot-bonds    { background-color: #C9BCA6; }
+.seg-dot-cash     { background-color: var(--espresso); }
+.seg-dot-metals   { background-color: #8A6F45; }
+.seg-dot-deposit  { background-color: #5A4632; }
+
+/* --- s4 Responsive --- */
+@media (max-width: 1023px) {
+  .split-section#performance,
+  #performance.split-section {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+  }
+  .donut-wrap--around {
+    width: min(560px, 85vw);
+  }
+  .perf-chart-grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+  .perf-block-title {
+    font-size: 1.5rem;
+  }
+  .split-stat-value {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .donut-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .donut-wrap--around {
+    width: min(500px, 90vw);
+  }
+  .donut {
+    width: 200px;
+    height: 200px;
+  }
+  .split-legend-item {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .line-chart {
+    height: 240px;
+  }
+  .perf-block-title {
+    font-size: 1.4rem;
+  }
+  .donut {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+.seg-black { stroke: #0E0A06; }
+
+.donut-lbl {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.donut-lbl strong { font-weight: 700; }
+
+.lbl-cash     { top: 6%;  left: 70%; }
+.lbl-deposit  { top: 44%; left: 89%; }
+.lbl-bonds    { top: 90%; left: 60%; transform: translateX(-50%); }
+.lbl-equities { top: 46%; left: -1%; }
+.lbl-metals   { top: 6%;  left: 22%; transform: translateX(-50%); }
+
+/* ============================================================
+   s5 — Our Leadership  (also reused by s6 Sponsors)
+   ============================================================ */
+.people-grid {
+  display: grid;
+  gap: 2.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.people-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-inline: 1rem;
+  position: relative;
+}
+
+/* Vertical dividers between people */
+.people-grid--3 .person:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 1px;
+  background-color: var(--hairline);
+}
+
+.person-photo {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background-color: var(--cream-soft);
+  border: 1px solid var(--tan);
+  margin-bottom: 1.75rem;
+  background-size: cover;
+  background-position: center;
+}
+
+.person-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--ink);
+  margin-bottom: 0.65rem;
+}
+
+.person-role {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  color: var(--gold);
+}
+
+.person-rule {
+  display: block;
+  width: 34px;
+  height: 2px;
+  background-color: var(--gold);
+  margin: 1rem 0 1.25rem;
+}
+
+.person-bio {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted-on-light);
+  text-align: center;
+}
+
+/* --- s5 Responsive --- */
+@media (max-width: 1023px) {
+  .people-grid--3 {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+  .people-grid--3 .person:not(:first-child)::before {
+    display: none;
+  }
+  .person-name { font-size: 1.55rem; }
+  .person-role { font-size: 0.8rem; }
+  .person-bio { font-size: 1.1rem; }
+}
+
+@media (max-width: 500px) {
+  .person-photo {
+    width: 160px;
+    height: 160px;
+  }
+  .person-name { font-size: 1.45rem; }
+  .person-bio { font-size: 1.05rem; }
+}

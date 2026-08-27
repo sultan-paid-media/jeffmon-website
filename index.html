@@ -191,17 +191,17 @@
             <p>Banks push their own products to hit targets. We don't sell products, we only buy what's right for you.</p>
           </article>
         </div>
-        <div class="section-footer"><span>JeffMon</span></div>
+        <!-- <div class="section-footer"><span>JeffMon</span></div> -->
       </div>
     </div>
   </section>
 
   <!-- ===== s3 Our Edge ===== -->
-  <section id="edge" class="edge-section">
-    <div class="wrap edge-grid">
+  <section id="edge" class="split-section">
+    <div class="wrap split-grid">
     <!-- espresso left rail -->
-    <aside class="edge-stats">
-      <div class="edge-stats-inner">
+    <aside class="split-rail">
+      <div class="split-rail-inner">
         <div class="edge-stat">
           <span class="edge-stat-label">Combined Years in Wealth Management</span>
           <span class="edge-stat-value">50+</span>
@@ -222,7 +222,7 @@
     </aside>
 
     <!-- Right content area (cream) -->
-    <div class="edge-main">
+    <div class="split-main">
       <h2 class="section-title edge-title">Our <span class="accent">Edge</span></h2>
 
       <div class="edge-chart-grid">
@@ -283,8 +283,139 @@
         </div>
       </div>
 
-      <p class="edge-footnote">*MSCI Global Diversified Multi-Asset Index<br />**S&amp;P Target Risk Conservative Index<br />Holding Period: January 2025 to June 2026</p>
-      <div class="section-footer"><span>JeffMon</span></div>
+      <div class="section-footer section-footer--split">
+        <span>JeffMon</span>
+        <p class="edge-footnote">*MSCI Global Diversified Multi-Asset Index<br />**S&amp;P Target Risk Conservative Index<br />Holding Period: January 2025 to June 2026</p>
+      </div>
     </div>
+    </div>
+  </section>
+
+    <!-- ===== s4 Low Risk Portfolio Performance ===== -->
+  <section id="performance" class="split-section">
+    <div class="wrap split-grid">
+    <!-- espresso left rail -->
+    <aside class="split-rail">
+      <div class="split-rail-inner">
+        <div class="split-stat">
+          <span class="split-stat-label">Annualised HPR</span>
+          <span class="split-stat-value">+15.7%</span>
+        </div>
+        <div class="split-stat">
+          <span class="split-stat-label">Annualised Volatility</span>
+          <span class="split-stat-value">8.1%</span>
+        </div>
+        <div class="split-stat">
+          <span class="split-stat-label">Sharpe Ratio</span>
+          <span class="split-stat-value">1.45</span>
+        </div>
+        <div class="split-stat">
+          <span class="split-stat-label">Max Drawdown</span>
+          <span class="split-stat-value">&minus;4.7%</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right content area (cream) -->
+    <div class="split-main">
+      <h2 class="section-title"><span class="accent">Low Risk</span> Portfolio Performance</h2>
+
+      <div class="perf-chart-grid">
+        <!-- Line chart -->
+        <div class="perf-block">
+          <h3 class="perf-block-title">Cumulative Returns till June 2026</h3>
+          <div class="perf-legend">
+            <span class="split-legend-item"><span class="dot dot-dark"></span>Low Risk Portfolio</span>
+            <span class="split-legend-item"><span class="dot dot-tan"></span>MSCI GDMA*</span>
+            <span class="split-legend-item"><span class="dot dot-gold"></span>S&amp;P TgtRisk**</span>
+          </div>
+
+          <div class="line-chart">
+            <svg viewBox="0 0 520 300" preserveAspectRatio="none" aria-hidden="true">
+              <path class="ln ln-dark" d="M8,255 C35,268 55,225 85,220 C110,216 120,175 150,185 C175,193 185,150 210,140 C235,130 245,175 275,150 C300,130 305,80 335,95 C360,107 370,60 400,75 C425,87 425,120 455,90 C480,66 490,55 512,25" />
+              <path class="ln ln-tan" d="M8,252 C35,245 55,225 85,235 C112,244 120,205 150,215 C178,224 185,255 215,230 C245,206 250,175 280,190 C312,206 320,240 355,215 C385,193 400,225 435,200 C465,179 488,140 512,120" />
+              <path class="ln ln-gold" d="M8,258 C35,275 52,298 82,288 C112,278 120,255 150,270 C180,285 188,250 218,268 C250,286 255,248 285,262 C318,277 322,295 358,275 C388,258 402,278 438,255 C470,235 490,245 512,232" />
+            </svg>
+            <span class="line-lbl line-lbl-dark">+24.5%</span>
+            <span class="line-lbl line-lbl-tan">+11.1%</span>
+            <span class="line-lbl line-lbl-gold">+1.06%</span>
+          </div>
+
+          <div class="line-axis">
+            <span>31 Jan 2025</span>
+            <span>30 Jun 2025</span>
+            <span>31 Dec 2025</span>
+            <span>30 Jun 2026</span>
+          </div>
+        </div>
+
+        <!-- Donut chart -->
+        <div class="perf-block">
+          <h3 class="perf-block-title">Breakdown of Asset Allocation (June 2026)</h3>
+          <div class="donut-wrap donut-wrap--around">
+            <svg class="donut" viewBox="0 0 42 42" aria-hidden="true">
+              <circle class="donut-hole" cx="21" cy="21" r="15.915"></circle>
+              <circle class="donut-seg seg-cash" cx="21" cy="21" r="15.915"
+                stroke-dasharray="22 78" stroke-dashoffset="0"></circle>
+              <circle class="donut-seg seg-deposit" cx="21" cy="21" r="15.915"
+                stroke-dasharray="4 96" stroke-dashoffset="-22"></circle>
+              <circle class="donut-seg seg-bonds" cx="21" cy="21" r="15.915"
+                stroke-dasharray="30 70" stroke-dashoffset="-26"></circle>
+              <circle class="donut-seg seg-equities" cx="21" cy="21" r="15.915"
+                stroke-dasharray="31 69" stroke-dashoffset="-56"></circle>
+              <circle class="donut-seg seg-metals" cx="21" cy="21" r="15.915"
+                stroke-dasharray="10 90" stroke-dashoffset="-87"></circle>
+              <circle class="donut-seg seg-black" cx="21" cy="21" r="15.915"
+                stroke-dasharray="3 97" stroke-dashoffset="-97"></circle>
+            </svg>
+            <span class="donut-lbl lbl-cash">Cash<br /><strong>22%</strong></span>
+            <span class="donut-lbl lbl-deposit">Deposit<br /><strong>4%</strong></span>
+            <span class="donut-lbl lbl-bonds">Bonds<br /><strong>30%</strong></span>
+            <span class="donut-lbl lbl-equities">Equities<br /><strong>31%</strong></span>
+            <span class="donut-lbl lbl-metals">Precious Metals<br /><strong>10%</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer section-footer--split">
+        <span>JeffMon</span>
+        <p class="edge-footnote">*MSCI Global Diversified Multi-Asset Index<br />**S&amp;P Target Risk Conservative Index<br />Holding Period: January 2025 to June 2026</p>
+      </div>
+    </div>
+    </div>
+  </section>
+   
+    <!-- ===== s5 Our Leadership ===== -->
+  <section id="leadership" class="section">
+    <div class="wrap">
+      <h2 class="section-title">Our <span class="accent">Leadership</span></h2>
+
+      <div class="people-grid people-grid--3">
+        <article class="person">
+          <div class="person-photo"></div>
+          <h3 class="person-name">Mohammad Ali Jaffery</h3>
+          <span class="person-role">Chief Executive Officer</span>
+          <span class="person-rule"></span>
+          <p class="person-bio">20+ years in wealth management and private banking, with senior roles at ABN AMRO, Citibank and RBS. Co-founder of Perpetua Wealth (DIFC Dubai) and founder of the Mandrake Fund. LSE graduate.</p>
+        </article>
+
+        <article class="person">
+          <div class="person-photo"></div>
+          <h3 class="person-name">Murtaza Memon, CFA</h3>
+          <span class="person-role">Chief Investment Officer</span>
+          <span class="person-rule"></span>
+          <p class="person-bio">20+ years in global investment research. Founding member of Vitality Capital, New York, and co-founder of VLEKTRA Electric Motorcycles. CFA charterholder, MBA from IBA Karachi. Previously at Standard Chartered, Citi and ADCB.</p>
+        </article>
+
+        <article class="person">
+          <div class="person-photo"></div>
+          <h3 class="person-name">Aleyeldin Shaaban</h3>
+          <span class="person-role">Senior Executive Officer</span>
+          <span class="person-rule"></span>
+          <p class="person-bio">26+ years in institutional, corporate and investment banking with Mashreq Bank, ADCB and HSBC. Founder of Capricorns Consultancy (UAE), specialising in corporate advisory and transaction structuring across the GCC.</p>
+        </article>
+      </div>
+
+      <div class="section-footer"><span>JeffMon</span></div>
     </div>
   </section>
