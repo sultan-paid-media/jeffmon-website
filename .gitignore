@@ -1,2 +1,5 @@
 # Local Netlify folder
 .netlify
+
+# Local env secrets (SITE_USER / SITE_PASSWORD / AUTH_SECRET) — NEVER commit
+.env

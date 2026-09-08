@@ -1,2 +1,35 @@
+# ── JeffMon gate config ─────────────────────────────────────────
+# public/              = jo publicly serve hoga (gate page, css, images)
+# protected/site.html  = brochure — publish se BAHAR, sirf site fn serve karti hai
+# secrets (SITE_USER / SITE_PASSWORD / AUTH_SECRET) yahan NAHI —
+#   sirf Netlify dashboard ke env vars mein (git mein kabhi commit nahi).
+
 [build]
+  publish   = "public"
   functions = "netlify/functions"
+
+[functions]
+  # protected brochure ko function bundle ke andar le aao,
+  # warna site.js runtime pe usse padh nahi paegi.
+  included_files = ["protected/**"]
+
+# Login form submit → auth function (creds check → httpOnly cookie set)
+[[redirects]]
+  from   = "/auth"
+  to     = "/.netlify/functions/auth"
+  status = 200
+  force  = true
+
+# Brochure URL → site function (cookie verify → brochure YA gate pe wapas)
+[[redirects]]
+  from   = "/site"
+  to     = "/.netlify/functions/site"
+  status = 200
+  force  = true
+
+# Logout → cookie clear kar ke gate pe wapas
+[[redirects]]
+  from   = "/logout"
+  to     = "/.netlify/functions/logout"
+  status = 200
+  force  = true
