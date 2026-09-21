@@ -58,6 +58,39 @@ function redirectToGate() {
   };
 }
 
+// mobile/tablet detect (user-agent)
+function isMobileOrTablet(ua) {
+  if (!ua) return false;
+  return /Mobi|Android|iPhone|iPad|iPod|Tablet|BlackBerry|Windows Phone/i.test(ua);
+}
+
+// mobile ke liye: PNG ko base64 embed kar ke ek zoom-able page do
+function buildMobilePage(base64png) {
+  return [
+    '<!DOCTYPE html>',
+    '<html lang="en">',
+    '<head>',
+    '<meta charset="UTF-8" />',
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />',
+    '<title>JeffMon Alternative Investments</title>',
+    '<meta name="robots" content="noindex, nofollow" />',
+    '<style>',
+    '* { margin:0; padding:0; box-sizing:border-box; }',
+    'body { background:#3A2B1D; }',
+    '.brochure { display:block; width:100%; height:auto; }',
+    '.exit-bar { text-align:center; padding:1.5rem; background:#3A2B1D; }',
+    '.exit-link { font-family:"Cinzel",Georgia,serif; font-size:0.7rem; letter-spacing:0.28em; text-transform:uppercase; color:#C9B896; text-decoration:none; border-bottom:1px solid transparent; padding-bottom:2px; }',
+    '.exit-link:hover { color:#B8935A; border-bottom-color:#B8935A; }',
+    '</style>',
+    '</head>',
+    '<body>',
+    '<img class="brochure" src="data:image/png;base64,' + base64png + '" alt="JeffMon Alternative Investments" />',
+    '<div class="exit-bar"><a class="exit-link" href="/logout">Exit</a></div>',
+    '</body>',
+    '</html>',
+  ].join('\n');
+}
+
 exports.handler = async (event) => {
   const SECRET = process.env.AUTH_SECRET;
   const PASS = process.env.SITE_PASSWORD;
@@ -72,7 +105,27 @@ exports.handler = async (event) => {
     return redirectToGate();
   }
 
-  // authorized → brochure padho aur return karo
+  const ua = event.headers["user-agent"] || event.headers["User-Agent"] || "";
+
+  // MOBILE/TABLET → PNG (base64 embed) zoom-able page
+  if (isMobileOrTablet(ua)) {
+    try {
+      const imgPath = path.join(__dirname, "..", "..", "protected", "brochure.png");
+      const base64png = fs.readFileSync(imgPath).toString("base64");
+      return {
+        statusCode: 200,
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "no-store, must-revalidate",
+        },
+        body: buildMobilePage(base64png),
+      };
+    } catch (e) {
+      return { statusCode: 500, body: "Could not load site image." };
+    }
+  }
+
+  // DESKTOP → normal brochure HTML
   try {
     const filePath = path.join(__dirname, "..", "..", "protected", "site.html");
     const html = fs.readFileSync(filePath, "utf8");

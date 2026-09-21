@@ -3,3 +3,9 @@
 
 # Local env secrets (SITE_USER / SITE_PASSWORD / AUTH_SECRET) — NEVER commit
 .env
+
+# PDF-generation dev tooling (local only — never deploy/commit)
+node_modules
+package.json
+package-lock.json
+tools/
