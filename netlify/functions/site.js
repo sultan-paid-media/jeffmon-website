@@ -107,8 +107,11 @@ exports.handler = async (event) => {
 
   const ua = event.headers["user-agent"] || event.headers["User-Agent"] || "";
 
+  const view = (event.queryStringParameters && event.queryStringParameters.view) || "";
+
   // MOBILE/TABLET → PNG (base64 embed) zoom-able page
-  if (isMobileOrTablet(ua)) {
+  // (view=png → PNG force; masquerading iPad guard redirect isse hit karta hai)
+  if (view === "png" || isMobileOrTablet(ua)) {
     try {
       const imgPath = path.join(__dirname, "..", "..", "protected", "brochure.png");
       const base64png = fs.readFileSync(imgPath).toString("base64");
@@ -128,7 +131,13 @@ exports.handler = async (event) => {
   // DESKTOP → normal brochure HTML
   try {
     const filePath = path.join(__dirname, "..", "..", "protected", "site.html");
-    const html = fs.readFileSync(filePath, "utf8");
+    let html = fs.readFileSync(filePath, "utf8");
+
+    // iPad desktop-mode masquerade guard:
+    // iPadOS Safari "Request Desktop" UA se "iPad" gayab (Macintosh ban jaati).
+    // Real Mac: maxTouchPoints 0 → kuch nahi. iPad: >1 → PNG view redirect.
+    var ipadGuard = '<script>(function(){try{if(navigator.maxTouchPoints>1&&/Macintosh/i.test(navigator.userAgent)){window.location.replace("/site?view=png");}}catch(e){}})();</script>';
+    html = html.replace("</head>", ipadGuard + "</head>");
     return {
       statusCode: 200,
       headers: {
