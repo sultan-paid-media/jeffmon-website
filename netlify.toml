@@ -40,6 +40,6 @@
 # block ko hata do + env GATE_ENABLED=true, warna "/" loop.
 [[redirects]]
   from   = "/"
-  to     = "/site"
+  to     = "/.netlify/functions/site"
   status = 200
   force  = true
