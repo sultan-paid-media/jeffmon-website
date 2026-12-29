@@ -92,17 +92,24 @@ function buildMobilePage(base64png) {
 }
 
 exports.handler = async (event) => {
-  const SECRET = process.env.AUTH_SECRET;
-  const PASS = process.env.SITE_PASSWORD;
-  if (!SECRET || !PASS) {
-    return { statusCode: 500, body: "Server not configured." };
-  }
+  // GATE TOGGLE: gate ON by default; sirf GATE_ENABLED="false" se OFF.
+    // OFF → cookie check skip, brochure sabko (public). Reversible:
+    // Netlify env GATE_ENABLED flip + netlify.toml "/" redirect revert.
+  const GATE_ENABLED = process.env.GATE_ENABLED !== "false";
 
-  const cookieHeader = event.headers.cookie || event.headers.Cookie;
-  const token = getCookie(cookieHeader, COOKIE_NAME);
+  if (GATE_ENABLED) {
+    const SECRET = process.env.AUTH_SECRET;
+    const PASS = process.env.SITE_PASSWORD;
+    if (!SECRET || !PASS) {
+      return { statusCode: 500, body: "Server not configured." };
+    }
 
-  if (!verifyToken(token, SECRET + PASS)) {
-    return redirectToGate();
+    const cookieHeader = event.headers.cookie || event.headers.Cookie;
+    const token = getCookie(cookieHeader, COOKIE_NAME);
+
+    if (!verifyToken(token, SECRET + PASS)) {
+      return redirectToGate();
+    }
   }
 
   const ua = event.headers["user-agent"] || event.headers["User-Agent"] || "";

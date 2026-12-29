@@ -33,3 +33,13 @@
   to     = "/.netlify/functions/logout"
   status = 200
   force  = true
+
+# ── GATE DISABLE (reversible) ───────────────────────────────────
+# Gate OFF state: bare domain "/" → brochure (site fn). Login page
+# (public/index.html) shadow ho jati hai. RE-ENABLE ke waqt is poore
+# block ko hata do + env GATE_ENABLED=true, warna "/" loop.
+[[redirects]]
+  from   = "/"
+  to     = "/site"
+  status = 200
+  force  = true
