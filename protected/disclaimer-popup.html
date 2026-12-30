@@ -1,0 +1,34 @@
+<style>
+.jml-pop{margin:auto;padding:36px 32px;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;border:1px solid #B8935A;background:#F4EEE4;color:#2A1F14;font-family:Montserrat,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.7}
+.jml-pop::backdrop{background:rgba(42,31,20,.88)}
+.jml-pop h2{margin:0 0 16px;font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;line-height:1.15;color:#2A1F14}
+.jml-pop p{margin:0 0 18px}
+.jml-pop a{display:inline-block;color:#2A1F14;text-decoration:underline;margin-right:18px}
+.jml-pop button{display:block;width:100%;margin-top:6px;padding:14px;border:0;background:#3A2B1D;color:#F4EEE4;font:600 14px Montserrat,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+.jml-pop button:focus-visible{outline:3px solid #B8935A;outline-offset:2px}
+</style>
+<dialog class="jml-pop" id="jml-pop" aria-labelledby="jml-title">
+  <h2 id="jml-title">Important Information</h2>
+  <p>JeffMon Alternative Investments Limited is incorporated in the Dubai International Financial Centre (DIFC) and regulated by the Dubai Financial Services Authority (DFSA). This material is intended exclusively for Professional Clients and Market Counterparties and is not intended for Retail Clients. No other person should act upon it. Investments involve risk, including the potential loss of capital. Past performance is not a reliable indicator of future results.</p>
+  <p><a href="/legal.html">Read the full disclaimer</a><a class="jml-privacy" href="/privacy.html">Privacy notice</a></p>
+  <button type="button" id="jml-ok" autofocus>I understand</button>
+</dialog>
+<script>
+(function(){
+  var KEY="jeffmon-disclaimer-v1",pop=document.getElementById("jml-pop"),seen=false,accepted=false;
+  try{seen=sessionStorage.getItem(KEY)==="1";}catch(e){}
+  if(seen||!pop.showModal)return;
+  function open(){pop.showModal();document.documentElement.style.overflow="hidden";}
+  pop.addEventListener("cancel",function(e){e.preventDefault();});
+  pop.addEventListener("close",function(){
+    if(!accepted){open();return;}
+    document.documentElement.style.overflow="";
+  });
+  document.getElementById("jml-ok").addEventListener("click",function(){
+    accepted=true;
+    try{sessionStorage.setItem(KEY,"1");}catch(e){}
+    pop.close();
+  });
+  open();
+})();
+</script>

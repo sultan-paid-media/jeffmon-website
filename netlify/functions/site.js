@@ -58,6 +58,11 @@ function redirectToGate() {
   };
 }
 
+// protected/ se HTML partial parho (disclaimer popup, legal footer)
+function readPartial(name) {
+  return fs.readFileSync(path.join(__dirname, "..", "..", "protected", name), "utf8");
+}
+
 // mobile/tablet detect (user-agent)
 function isMobileOrTablet(ua) {
   if (!ua) return false;
@@ -65,7 +70,7 @@ function isMobileOrTablet(ua) {
 }
 
 // mobile ke liye: PNG ko base64 embed kar ke ek zoom-able page do
-function buildMobilePage(base64png) {
+function buildMobilePage(base64png, popup, footer) {
   return [
     '<!DOCTYPE html>',
     '<html lang="en">',
@@ -74,6 +79,7 @@ function buildMobilePage(base64png) {
     '<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />',
     '<title>JeffMon Alternative Investments</title>',
     '<meta name="robots" content="noindex, nofollow" />',
+    '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />',
     '<style>',
     '* { margin:0; padding:0; box-sizing:border-box; }',
     'body { background:#3A2B1D; }',
@@ -81,7 +87,9 @@ function buildMobilePage(base64png) {
     '</style>',
     '</head>',
     '<body>',
+    popup,
     '<img class="brochure" src="data:image/png;base64,' + base64png + '" alt="JeffMon Alternative Investments" />',
+    footer,
     '</body>',
     '</html>',
   ].join('\n');
@@ -124,7 +132,7 @@ exports.handler = async (event) => {
           "Content-Type": "text/html; charset=utf-8",
           "Cache-Control": "no-store, must-revalidate",
         },
-        body: buildMobilePage(base64png),
+        body: buildMobilePage(base64png, readPartial("disclaimer-popup.html"), readPartial("legal-footer.html")),
       };
     } catch (e) {
       return { statusCode: 500, body: "Could not load site image." };
@@ -141,6 +149,8 @@ exports.handler = async (event) => {
     // Real Mac: maxTouchPoints 0 → kuch nahi. iPad: >1 → PNG view redirect.
     var ipadGuard = '<script>(function(){try{if(navigator.maxTouchPoints>1&&/Macintosh/i.test(navigator.userAgent)){window.location.replace("/site?view=png");}}catch(e){}})();</script>';
     html = html.replace("</head>", ipadGuard + "</head>");
+    html = html.replace("<!-- LEGAL_LINKS -->", () => readPartial("legal-footer.html"));
+    html = html.replace("</body>", () => readPartial("disclaimer-popup.html") + "</body>");
     return {
       statusCode: 200,
       headers: {
