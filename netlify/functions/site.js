@@ -149,8 +149,8 @@ exports.handler = async (event) => {
     // Real Mac: maxTouchPoints 0 → kuch nahi. iPad: >1 → PNG view redirect.
     var ipadGuard = '<script>(function(){try{if(navigator.maxTouchPoints>1&&/Macintosh/i.test(navigator.userAgent)){window.location.replace("/site?view=png");}}catch(e){}})();</script>';
     html = html.replace("</head>", ipadGuard + "</head>");
-    const legalHtml = readPartial("legal-footer.html") + readPartial("disclaimer-popup.html");
-    html = html.replace("</body>", () => legalHtml + "</body>");
+    html = html.replace("<!-- LEGAL_LINKS -->", () => readPartial("legal-footer.html"));
+    html = html.replace("</body>", () => readPartial("disclaimer-popup.html") + "</body>");
     return {
       statusCode: 200,
       headers: {
